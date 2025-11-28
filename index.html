@@ -1,0 +1,47 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Face-Swap Video Call (WebRTC + FaceMesh)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Face-Swap Video Call (Full Version)</h1>
+  <div id="controls">
+    <label>Upload target face image: <input id="imgUpload" type="file" accept="image/*"></label>
+    <button id="startCam">Start Camera</button>
+    <button id="startCall">Start Peer (Create Offer)</button>
+    <button id="answerCall">Answer Peer (Create Answer)</button>
+    <button id="hangup">Hang Up</button>
+  </div>
+
+  <div id="videoRow">
+    <div class="box">
+      <h3>Your preview (modified)</h3>
+      <canvas id="outputCanvas" width="640" height="480"></canvas>
+      <p><small>This canvas is captured and used as the local video track sent to the peer.</small></p>
+    </div>
+
+    <div class="box">
+      <h3>Remote video</h3>
+      <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+  </div>
+
+  <details>
+    <summary>Signaling (manual for this demo)</summary>
+    <p>Copy-paste the SDP between peers:</p>
+    <textarea id="localSDP" placeholder="Local SDP appears here" rows="6"></textarea>
+    <textarea id="remoteSDP" placeholder="Paste remote SDP here" rows="6"></textarea>
+    <button id="copyLocal">Copy Local SDP</button>
+    <button id="applyRemote">Apply Remote SDP</button>
+  </details>
+
+  <script src="https://unpkg.com/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="https://unpkg.com/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://unpkg.com/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

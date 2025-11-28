@@ -1,0 +1,13 @@
+
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 18px;
+  color: #111;
+}
+#controls { margin-bottom: 12px; }
+#videoRow { display:flex; gap:16px; flex-wrap:wrap; }
+.box { border:1px solid #ddd; padding:12px; border-radius:8px; width:660px; max-width:100%; }
+canvas { background:#222; display:block; margin-bottom:6px; width:100%; height:auto; }
+video { background:#000; width:100%; height:auto; border-radius:4px; }
+textarea { width:100%; box-sizing:border-box; margin-top:8px; }
+button, input[type="file"] { margin-right:8px; margin-top:6px; }
